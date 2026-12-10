@@ -89,6 +89,25 @@ export const trail: { year: number; title: L; src: string }[] = [
   { year: 2024, title: { id: "Desa Pesisir & kolaborasi BUMN", en: "Coastal villages & SOE collaboration" }, src: "/2024/IMG20240409232612.jpg" },
 ];
 
+/** Foto hero beranda yang bergantian. Judul dan tahun diambil dari data track record. */
+export const heroSlides: { year: number; title: L; alt: L; src: string }[] = [
+  { year: 2024, src: "/2024/IMG20240409232612.jpg",
+    title: { id: "Program Desa Pesisir & Kolaborasi BUMN", en: "Coastal Village Program & BUMN Collaboration" },
+    alt: { id: "Lembaran plastik daur ulang warna-warni di meja kerja", en: "Colourful recycled plastic sheets on a workbench" } },
+  { year: 2018, src: "/2018/pilah sampah dari laur pulau bangka.jpg",
+    title: { id: "Pemilahan Sampah Pulau Bangka", en: "Bangka Island Waste Sorting" },
+    alt: { id: "Sampah plastik yang dipilah di Pulau Bangka", en: "Plastic waste being sorted on Bangka Island" } },
+  { year: 2018, src: "/2018/alat penyulingan sampah plastik menjadi bbm.jpg",
+    title: { id: "Pengembangan Teknologi Daur Ulang", en: "Recycling Technology Development" },
+    alt: { id: "Alat penyulingan sampah plastik menjadi bahan bakar", en: "Equipment distilling plastic waste into fuel" } },
+  { year: 2018, src: "/2018/Bank Sampah di SMA 7 Manado.jpg",
+    title: { id: "Program Adiwiyata SMA Negeri 7 Manado", en: "Adiwiyata Program at SMA Negeri 7 Manado" },
+    alt: { id: "Dinding botol bekas di sekolah", en: "A wall of used bottles at a school" } },
+  { year: 2012, src: "/2012/Pengolahan Bank Sampah Brits di Pulau Bunaken 2012 (1).jpg",
+    title: { id: "Pengelolaan Sampah Berbasis Komunitas Pulau Bunaken", en: "Community-Based Waste Management on Bunaken Island" },
+    alt: { id: "Pencatatan tabungan di bank sampah Pulau Bunaken", en: "Savings being recorded at the Bunaken Island waste bank" } },
+];
+
 export type Audience = { key: string; tab: L; title: L; points: L[]; case: number };
 export const audiences: Audience[] = [
   {

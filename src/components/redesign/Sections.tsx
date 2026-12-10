@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Check, MessageCircle, QrCode } from "lucide-react";
-import { audiences, cases, entities, flow, metrics, partners, trail, WA } from "@/components/redesign/content";
+import { audiences, cases, entities, flow, heroSlides, metrics, partners, trail, WA } from "@/components/redesign/content";
 import { CountUp, Flake, SectionHead, useTx } from "@/components/redesign/ui";
 import { getRecap, recapPhotoUrl } from "@/lib/creative-projects/recaps";
 
@@ -14,6 +14,75 @@ function useRise() {
   const reduce = useReducedMotion();
   return (delay = 0) =>
     reduce ? {} : { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-60px" }, transition: { duration: 0.7, delay, ease } };
+}
+
+/** Foto hero: bergantian tiap 5,5 dtk; berhenti saat kursor/fokus di atasnya; manual saja bila reduced-motion. */
+function HeroSlides() {
+  const { tx, pick } = useTx();
+  const reduce = useReducedMotion();
+  const [i, setI] = useState(0);
+  const [hold, setHold] = useState(false);
+  // Foto dimuat bertahap: yang tampil dan satu berikutnya saja, supaya beranda tidak berat.
+  const [loaded, setLoaded] = useState<number[]>([0, 1]);
+  const go = (n: number) => {
+    setI(n);
+    setLoaded((prev) => {
+      const add = [n, (n + 1) % heroSlides.length].filter((m) => !prev.includes(m));
+      return add.length ? [...prev, ...add] : prev;
+    });
+  };
+  useEffect(() => {
+    if (reduce || hold) return;
+    const t = setTimeout(() => go((i + 1) % heroSlides.length), 5500);
+    return () => clearTimeout(t);
+  }, [i, hold, reduce]);
+  const cur = heroSlides[i];
+  return (
+    <div
+      role="group"
+      aria-roledescription="carousel"
+      aria-label={pick("Foto kegiatan Baciraro", "Baciraro activity photos")}
+      onMouseEnter={() => setHold(true)}
+      onMouseLeave={() => setHold(false)}
+      onFocus={() => setHold(true)}
+      onBlur={() => setHold(false)}
+    >
+      <div className="bc-photo aspect-[1.618/1]">
+        {heroSlides.map((sl, n) => loaded.includes(n) && (
+          <Image
+            key={sl.src}
+            src={sl.src}
+            alt={tx(sl.alt)}
+            fill
+            priority={n === 0}
+            unoptimized
+            aria-hidden={n !== i}
+            sizes="(max-width: 1023px) 92vw, 60vw"
+            style={{ objectFit: "cover", opacity: n === i ? 1 : 0, transition: reduce ? "none" : "opacity 900ms ease" }}
+          />
+        ))}
+      </div>
+      <figcaption className="bc-t-cap mt-3 flex items-start justify-between gap-4">
+        <span aria-live="polite">
+          <b className="text-[color:var(--ink)]">{cur.year}</b> · {tx(cur.title)}
+        </span>
+        <span className="flex shrink-0 items-center">
+          {heroSlides.map((sl, n) => (
+            <button
+              key={sl.src}
+              type="button"
+              onClick={() => go(n)}
+              aria-label={pick(`Foto ${n + 1} dari ${heroSlides.length}`, `Photo ${n + 1} of ${heroSlides.length}`)}
+              aria-current={n === i}
+              className="p-1.5"
+            >
+              <span className="block h-2 w-2 rounded-full" style={{ background: n === i ? "var(--orange)" : "var(--line)" }} />
+            </button>
+          ))}
+        </span>
+      </figcaption>
+    </div>
+  );
 }
 
 /* ───────────── 1. HERO — judul raksasa tipis + kata kunci tebal berwarna (Thryve, Bumiterra) ───────────── */
@@ -68,12 +137,7 @@ export function RxHero() {
         {/* foto 1 : 1,618 + kolom angka 38,2 % */}
         <div className="bc-split bc-split--rev mt-[var(--s5)] items-stretch">
           <motion.figure {...rise(0.1)}>
-            <div className="bc-photo aspect-[1.618/1]">
-              <Image src="/2022/20221013_100454.jpg" alt={pick("Pelatihan bank sampah bersama komunitas", "Waste bank training with a community")} fill priority unoptimized sizes="(max-width: 1023px) 92vw, 60vw" style={{ objectFit: "cover" }} />
-            </div>
-            <figcaption className="bc-t-cap mt-3">
-              <b className="text-[color:var(--ink)]">2022</b> · {pick("Program Bank Sampah Setor Jo & Eco-Enzyme", "Setor Jo waste bank & eco-enzyme programme")}
-            </figcaption>
+            <HeroSlides />
           </motion.figure>
           <dl className="grid grid-cols-3 gap-[var(--s2)] lg:grid-cols-1 lg:content-between">
             {stats.map((s) => (
