@@ -153,7 +153,7 @@ export function RxEcosystem() {
         <div className="bc-sticky">
           <span className="bc-label"><b>02</b>{pick("Ekosistem sirkular", "Circular ecosystem")}</span>
           <h2 className="bc-t-title mt-[var(--s2)]" data-a="green">
-            {pick("Satu jalur,", "One path,")} <em>{pick("enam entitas.", "six entities.")}</em>
+            {pick("Satu jalur,", "One path,")} <em>{pick("lima entitas.", "five entities.")}</em>
           </h2>
           <p className="bc-t-sub mt-[var(--s2)]">{pick("Pilih satu langkah untuk melihat siapa yang mengerjakannya.", "Pick a step to see who handles it.")}</p>
           <ol className="mt-[var(--s3)]">

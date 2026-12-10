@@ -43,7 +43,7 @@
       "community": "Community Empowerment"
     },
     "featureStats": {
-      "endToEnd": "6 entities",
+      "endToEnd": "5 entities",
       "digital": "100% transparent",
       "creative": "40+ creations",
       "community": "80+ communities"
@@ -52,8 +52,8 @@
   "ecosystem": {
     "label": "CIRCULAR ECOSYSTEM",
     "title": "One vision,",
-    "titleItalic": "six entities.",
-    "subtitle": "Baciraro is more than products — it's a circular ecosystem connecting six entities from upstream to downstream.",
+    "titleItalic": "five entities.",
+    "subtitle": "Baciraro is more than products — it's a circular ecosystem connecting five entities from upstream to downstream.",
     "entities": {
       "tnl": {
         "name": "Tana Nyiur Lestari",
@@ -74,10 +74,6 @@
       "creative": {
         "name": "Baciraro Creative",
         "role": "Creative Recycling Products"
-      },
-      "retail": {
-        "name": "Baciraro Retail",
-        "role": "Distribution & Sales"
       }
     },
     "cta": "Learn About the Ecosystem"
@@ -102,13 +98,8 @@
         "title": "Creative Products",
         "desc": "Raw materials are transformed into valuable products by Baciraro Creative."
       },
-      "distribusi": {
-        "label": "04",
-        "title": "Distribution",
-        "desc": "Products are distributed through Baciraro Retail and partners."
-      },
       "track": {
-        "label": "05",
+        "label": "04",
         "title": "Digital Tracking",
         "desc": "ORDERS records every step — transparent and measurable."
       }

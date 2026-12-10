@@ -40,12 +40,7 @@ export const entities: Entity[] = [
     desc: { id: "Mengubah plastik daur ulang menjadi piala, kriya, dan produk bernilai bersama komunitas.", en: "Turning recycled plastic into trophies, crafts and valuable products with communities." },
   },
   {
-    id: "retail", name: "Baciraro Retail", color: "var(--green-ink)", steps: [3], href: "/products", logo: "/Baciraro cap.png", pad: true,
-    role: { id: "Distribusi & Penjualan", en: "Distribution & Sales" },
-    desc: { id: "Menyalurkan produk daur ulang ke pelanggan dan mitra, dengan poin untuk setiap pembelian.", en: "Bringing recycled products to customers and partners, with points on every purchase." },
-  },
-  {
-    id: "orders", name: "ORDERS", color: "var(--ink)", steps: [4], href: "/orders", logo: "/Orders.png", pad: true,
+    id: "orders", name: "ORDERS", color: "var(--ink)", steps: [3], href: "/orders", logo: "/Orders.png", pad: true,
     role: { id: "Digital & Data", en: "Digital & Data" },
     desc: { id: "Website, aplikasi, dashboard, dan pelacakan dampak yang menggerakkan seluruh ekosistem.", en: "The website, apps, dashboards and impact tracking that power the whole ecosystem." },
   },
@@ -55,7 +50,6 @@ export const flow: { title: L; desc: L }[] = [
   { title: { id: "Pemilahan", en: "Sorting" }, desc: { id: "Sampah dipilah dari sumbernya oleh komunitas dan bank sampah mitra.", en: "Waste is sorted at source by communities and partner waste banks." } },
   { title: { id: "Pengolahan", en: "Processing" }, desc: { id: "Material diolah menjadi bahan baku siap produksi di TRC dan ELMAST.", en: "Material is processed into production-ready raw material at TRC and ELMAST." } },
   { title: { id: "Karya", en: "Creation" }, desc: { id: "Bahan baku diubah menjadi produk bernilai oleh Baciraro Creative.", en: "Raw material becomes valuable products at Baciraro Creative." } },
-  { title: { id: "Distribusi", en: "Distribution" }, desc: { id: "Produk disalurkan lewat Baciraro Retail dan mitra.", en: "Products reach people through Baciraro Retail and partners." } },
   { title: { id: "Pelacakan", en: "Tracking" }, desc: { id: "ORDERS mencatat setiap langkah, transparan dan terukur.", en: "ORDERS records every step, transparent and measurable." } },
 ];
 

@@ -43,7 +43,7 @@
       "community": "Community Empowerment"
     },
     "featureStats": {
-      "endToEnd": "6 entitas",
+      "endToEnd": "5 entitas",
       "digital": "100% transparan",
       "creative": "40+ karya",
       "community": "80+ komunitas"
@@ -52,8 +52,8 @@
   "ecosystem": {
     "label": "EKOSISTEM SIRKULAR",
     "title": "Satu visi,",
-    "titleItalic": "enam entitas.",
-    "subtitle": "Baciraro bukan sekadar produk — ini ekosistem sirkular yang menghubungkan enam entitas dari hulu ke hilir.",
+    "titleItalic": "lima entitas.",
+    "subtitle": "Baciraro bukan sekadar produk — ini ekosistem sirkular yang menghubungkan lima entitas dari hulu ke hilir.",
     "entities": {
       "tnl": {
         "name": "Tana Nyiur Lestari",
@@ -74,10 +74,6 @@
       "creative": {
         "name": "Baciraro Creative",
         "role": "Produk Kreatif Daur Ulang"
-      },
-      "retail": {
-        "name": "Baciraro Retail",
-        "role": "Distribusi & Penjualan"
       }
     },
     "cta": "Pelajari Ekosistem"
@@ -102,13 +98,8 @@
         "title": "Produk Kreatif",
         "desc": "Bahan baku disulap menjadi produk bernilai oleh Baciraro Creative."
       },
-      "distribusi": {
-        "label": "04",
-        "title": "Distribusi",
-        "desc": "Produk didistribusikan melalui Baciraro Retail dan mitra."
-      },
       "track": {
-        "label": "05",
+        "label": "04",
         "title": "Digital Tracking",
         "desc": "ORDERS mencatat setiap langkah — transparan dan terukur."
       }
