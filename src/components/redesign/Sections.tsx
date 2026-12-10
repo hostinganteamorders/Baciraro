@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
@@ -16,63 +16,91 @@ function useRise() {
     reduce ? {} : { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-60px" }, transition: { duration: 0.7, delay, ease } };
 }
 
-/** Foto hero: bergantian tiap 5,5 dtk; berhenti saat kursor/fokus di atasnya; manual saja bila reduced-motion. */
+/** Foto hero: dokumentasi /creative, bergantian tiap 5,5 dtk; berhenti saat kursor/fokus di atasnya; manual bila reduced-motion. */
 function HeroSlides() {
   const { tx, pick } = useTx();
   const reduce = useReducedMotion();
+  const slides = heroSlides.flatMap(({ slug, n }) => {
+    const p = getRecap(slug);
+    if (!p) return [];
+    const num = n ?? p.hero;
+    const photo = p.photos.find((x) => x.n === num);
+    return [{ p, src: recapPhotoUrl(p, num), alt: photo?.alt ?? p.heroCaption, caption: photo?.caption ?? p.heroCaption }];
+  });
   const [i, setI] = useState(0);
   const [hold, setHold] = useState(false);
+  // Foto lanskap memenuhi bingkai; foto lain ditampilkan utuh di atas latar buram dirinya sendiri.
+  const [wide, setWide] = useState<Record<string, boolean>>({});
   // Foto dimuat bertahap: yang tampil dan satu berikutnya saja, supaya beranda tidak berat.
   const [loaded, setLoaded] = useState<number[]>([0, 1]);
-  const go = (n: number) => {
+  const count = slides.length;
+  const go = useCallback((n: number) => {
     setI(n);
     setLoaded((prev) => {
-      const add = [n, (n + 1) % heroSlides.length].filter((m) => !prev.includes(m));
+      const add = [n, (n + 1) % count].filter((m) => !prev.includes(m));
       return add.length ? [...prev, ...add] : prev;
     });
-  };
+  }, [count]);
   useEffect(() => {
-    if (reduce || hold) return;
-    const t = setTimeout(() => go((i + 1) % heroSlides.length), 5500);
+    if (reduce || hold || count < 2) return;
+    const t = setTimeout(() => go((i + 1) % count), 5500);
     return () => clearTimeout(t);
-  }, [i, hold, reduce]);
-  const cur = heroSlides[i];
+  }, [i, hold, reduce, count, go]);
+  if (!slides.length) return null;
+  const cur = slides[i];
+  const fade = { transition: reduce ? "none" : "opacity 900ms ease" };
   return (
     <div
       role="group"
       aria-roledescription="carousel"
-      aria-label={pick("Foto kegiatan Baciraro", "Baciraro activity photos")}
+      aria-label={pick("Dokumentasi Baciraro Creative", "Baciraro Creative documentation")}
       onMouseEnter={() => setHold(true)}
       onMouseLeave={() => setHold(false)}
       onFocus={() => setHold(true)}
       onBlur={() => setHold(false)}
     >
       <div className="bc-photo aspect-[1.618/1]">
-        {heroSlides.map((sl, n) => loaded.includes(n) && (
-          <Image
-            key={sl.src}
-            src={sl.src}
-            alt={tx(sl.alt)}
-            fill
-            priority={n === 0}
-            unoptimized
-            aria-hidden={n !== i}
-            sizes="(max-width: 1023px) 92vw, 60vw"
-            style={{ objectFit: "cover", opacity: n === i ? 1 : 0, transition: reduce ? "none" : "opacity 900ms ease" }}
-          />
+        {slides.map((sl, n) => loaded.includes(n) && (
+          <div key={sl.p.slug} aria-hidden={n !== i} className="absolute inset-0" style={{ opacity: n === i ? 1 : 0, ...fade }}>
+            {!wide[sl.src] && (
+              <Image src={sl.src} alt="" fill unoptimized sizes="60vw" style={{ objectFit: "cover", filter: "blur(28px) saturate(1.1)", transform: "scale(1.2)" }} />
+            )}
+            <Image
+              src={sl.src}
+              alt={tx(sl.alt)}
+              fill
+              priority={n === 0}
+              unoptimized
+              sizes="(max-width: 1023px) 92vw, 60vw"
+              style={{ objectFit: wide[sl.src] ? "cover" : "contain" }}
+              onLoad={(e) => {
+                const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
+                if (w / h >= 1.4) setWide((m) => (m[sl.src] ? m : { ...m, [sl.src]: true }));
+              }}
+            />
+          </div>
         ))}
+        <Link
+          href={`/creative/projects/${cur.p.slug}`}
+          aria-label={pick("Lihat proyek: ", "View project: ") + tx(cur.p.title)}
+          className="absolute inset-0 z-10 flex items-end p-3 sm:p-4"
+        >
+          <span className="bg-white/95 px-3 py-1.5 text-[length:var(--fc)] font-bold text-[color:var(--ink)]">
+            Baciraro Creative · {pick("Lihat proyek", "View project")} →
+          </span>
+        </Link>
       </div>
       <figcaption className="bc-t-cap mt-3 flex items-start justify-between gap-4">
         <span aria-live="polite">
-          <b className="text-[color:var(--ink)]">{cur.year}</b> · {tx(cur.title)}
+          <b className="text-[color:var(--ink)]">{tx(cur.p.date)}</b> · {tx(cur.caption)}
         </span>
         <span className="flex shrink-0 items-center">
-          {heroSlides.map((sl, n) => (
+          {slides.map((sl, n) => (
             <button
-              key={sl.src}
+              key={sl.p.slug}
               type="button"
               onClick={() => go(n)}
-              aria-label={pick(`Foto ${n + 1} dari ${heroSlides.length}`, `Photo ${n + 1} of ${heroSlides.length}`)}
+              aria-label={pick(`Foto ${n + 1} dari ${slides.length}`, `Photo ${n + 1} of ${slides.length}`)}
               aria-current={n === i}
               className="p-1.5"
             >
