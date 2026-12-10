@@ -1,12 +1,17 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { Scan } from "lucide-react";
 import ScanModal from "./ScanModal";
 
 export default function ScanFab() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  // Halaman /creative punya tampilan sendiri: tombol scan QR tidak ditampilkan di sana.
+  if (pathname === "/creative" || pathname?.startsWith("/creative/")) return null;
 
   return (
     <>
